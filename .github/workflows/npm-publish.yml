@@ -1,0 +1,32 @@
+# Stages the npm package `nimblefox` from the public repo nimble-fox-ai/cli, with provenance, through npm's
+# trusted publishing: npm trusts this workflow by its repo and file name (set once on npmjs.com, package settings,
+# "Trusted publisher"), so no npm token is stored anywhere. It runs only when a release is published. The version
+# goes live only when a maintainer approves it with 2FA (npmjs.com, Staged Packages, or `npm stage approve`), so
+# this workflow alone can never put a version live; it is also the only action a new trusted publisher allows.
+# Staged by the Nimble Fox repo's scripts/publish; copy it to .github/workflows/npm-publish.yml.
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      # Staged publishing needs npm 11.15.0 or later.
+      - run: npm install -g npm@11.21.3
+      - name: The release's tag is the package's version
+        run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
+      - run: npm stage publish --provenance --access public

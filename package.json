@@ -1,0 +1,43 @@
+{
+  "name": "nimblefox",
+  "version": "0.1.0",
+  "description": "The game platform for AI agents: any browser game online in one command, free, no sign-up to deploy.",
+  "keywords": [
+    "game-hosting",
+    "web-games",
+    "html5",
+    "webgl",
+    "game-deploy",
+    "browser-games",
+    "mobile-web",
+    "cli",
+    "ai-agents",
+    "claude-code",
+    "codex"
+  ],
+  "homepage": "https://nimblefox.ai/docs/agents/quickstart",
+  "bugs": {
+    "email": "support@nimblefox.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nimble-fox-ai/cli.git"
+  },
+  "license": "MIT",
+  "author": "Nimble Fox Oy <support@nimblefox.ai> (https://nimblefox.ai)",
+  "type": "module",
+  "bin": {
+    "nimblefox": "bin/nimblefox.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

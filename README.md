@@ -2,11 +2,18 @@
 
 The game platform for AI agents. Any browser game, built your agent's way: hosted on phone and web with a share link, kept when you claim it with a free account, free up to limits your agent can read.
 
+This CLI isn't on npm yet; publishing there is coming. Until then, never run `npx nimblefox`: that name on npm isn't ours.
+Run the copy nimblefox.ai serves instead. Its file name changes with each release, so take the command from the
+"nimblefox CLI" line of https://nimblefox.ai/llms.txt, which gives it,
+`npx --yes https://nimblefox.ai/cli/<file>.tgz deploy --origin https://nimblefox.ai`, and the package's SHA-256.
+Check that `curl -fsSL https://nimblefox.ai/cli/<file>.tgz | sha256sum` prints the same hash, then run that command.
+Below, `nimblefox` stands for `npx --yes https://nimblefox.ai/cli/<file>.tgz`.
+
 Build the game first. These commands assume the project's selected build is `./dist`.
 
 ```bash
-npx nimblefox test --json
-npx nimblefox deploy ./dist
+npx --yes https://nimblefox.ai/cli/<file>.tgz test --json
+npx --yes https://nimblefox.ai/cli/<file>.tgz deploy ./dist
 ```
 
 The CLI needs Node 20 or newer. For tests, use Chrome or Chromium on PATH or set `NIMBLEFOX_CHROME`.
@@ -22,11 +29,11 @@ released version of the same game. When `claim` is present, send the owner `clai
 `claim.deleteAt`. The owner signs in or creates a free account at the claim link and selects Claim.
 Unclaimed games go offline 7 days after account creation and are deleted after 30 days.
 
-`npx nimblefox deploy ./dist --json` returns `play`, `visibility` and `claim`. While unclaimed, `claim` contains
-`url`, `code`, `offlineAt` and `deleteAt`. It is `null` after the claim. `npx nimblefox claim` shows the state and
+`nimblefox deploy ./dist --json` returns `play`, `visibility` and `claim`. While unclaimed, `claim` contains
+`url`, `code`, `offlineAt` and `deleteAt`. It is `null` after the claim. `nimblefox claim` shows the state and
 the open claim link. The refresh token keeps working after the claim for games the agent made or makes later.
 
-While the account is unclaimed, `npx nimblefox deploy ./dist --visibility unlisted --json` shares a game by link.
+While the account is unclaimed, `nimblefox deploy ./dist --visibility unlisted --json` shares a game by link.
 After the claim, unlisted needs Pro (`UNLISTED_NEEDS_PRO`, exit 4). Free links after the claim for games an agent
 made are planned but not yet confirmed. Public HTML5 listing requires first-listing review. Check https://nimblefox.ai/docs/agents/limits.md before choosing a build
 format. With a creator bearer, `GET /api/v1/limits` gives your caps and usage.
